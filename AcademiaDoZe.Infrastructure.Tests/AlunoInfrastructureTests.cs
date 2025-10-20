@@ -21,11 +21,11 @@ namespace AcademiaDoZe.Infrastructure.Tests
 
 		//	var aluno = Aluno.Criar(
 		//		id: 1,
-		//		nome: "Victor teste",
+		//		nome: "Victor terste",
 		//		cpf: cpfNovo,
 		//		dataNascimento: new DateOnly(2005, 8, 25),
 		//		telefone: "49999999988",
-		//		email: "victor@email.com",
+		//		email: "Victor@test.com",
 		//		endereco: ,
 		//		numero: "123",
 		//		complemento: "Casa",
@@ -82,7 +82,7 @@ namespace AcademiaDoZe.Infrastructure.Tests
 			// Criar novo aluno baseado no existente, alterando apenas o Nome
 			var alunoAtualizado = Aluno.Criar(
 				1,
-				"Victor Atualizado",
+				"Victor Atualizada",
 				alunoExistente.Cpf,
 				alunoExistente.DataNascimento,
 				 alunoExistente.Telefone,
@@ -101,7 +101,7 @@ namespace AcademiaDoZe.Infrastructure.Tests
 			var resultado = await repo.Atualizar(alunoAtualizado);
 
 			Assert.NotNull(resultado);
-			Assert.Equal("Victor Atualizado", resultado.Nome);
+			Assert.Equal("Victor Atualizada", resultado.Nome);
 		}
 
 

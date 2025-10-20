@@ -1,4 +1,4 @@
-﻿//Victor Cunha
+﻿//Victor da Cunha
 using System.ComponentModel.DataAnnotations;
 
 namespace AcademiaDoZe.Domain.Enums;

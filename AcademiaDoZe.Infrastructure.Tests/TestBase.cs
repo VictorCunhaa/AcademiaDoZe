@@ -1,4 +1,4 @@
-﻿//Victor da CUnha
+﻿//Victor da Cunha
 using AcademiaDoZe.Infrastructure_.Data;
 
 namespace AcademiaDoZe.Infrastructure.Tests
