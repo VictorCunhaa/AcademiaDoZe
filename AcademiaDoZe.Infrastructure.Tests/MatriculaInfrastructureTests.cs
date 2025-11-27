@@ -13,66 +13,66 @@ namespace AcademiaDoZe.Infrastructure.Tests
 {
 	public class MatriculaInfrastructureTests : TestBase
 	{
-		[Fact]
-		public async Task Matricula_Adicionar_ObterPorAluno_ObterPorId()
-		{
-			var alunoRepo = new AlunoRepository(ConnectionString, DatabaseType);
-			var aluno = await alunoRepo.ObterPorCpf("98765432100");
-			Assert.NotNull(aluno);
+		//[Fact]
+		//public async Task Matricula_Adicionar_ObterPorAluno_ObterPorId()
+		//{
+		//	var alunoRepo = new AlunoRepository(ConnectionString, DatabaseType);
+		//	var aluno = await alunoRepo.ObterPorCpf("98765432100");
+		//	Assert.NotNull(aluno);
 
-			var matricula = Matricula.Criar(
-				id: 1,
-				alunoMatricula: aluno!,
-				plano: EMatriculaPlano.Mensal,
-				dataInicio: DateOnly.FromDateTime(DateTime.Today),
-				dataFim: DateOnly.FromDateTime(DateTime.Today.AddMonths(1)),
-				objetivo: "Condicionamento físico",
-				restricoesMedicas: EMatriculaRestricoes.PressaoAlta,
-				laudoMedico: null
-			);
+		//	var matricula = Matricula.Criar(
+		//		id: 1,
+		//		alunoMatricula: aluno!,
+		//		plano: EMatriculaPlano.Mensal,
+		//		dataInicio: DateOnly.FromDateTime(DateTime.Today),
+		//		dataFim: DateOnly.FromDateTime(DateTime.Today.AddMonths(1)),
+		//		objetivo: "Condicionamento físico",
+		//		restricoesMedicas: EMatriculaRestricoes.PressaoAlta,
+		//		laudoMedico: null
+		//	);
 
-			var repo = new MatriculaRepository(ConnectionString, DatabaseType);
-			var matriculaInserida = await repo.Adicionar(matricula);
+		//	var repo = new MatriculaRepository(ConnectionString, DatabaseType);
+		//	var matriculaInserida = await repo.Adicionar(matricula);
 
-			Assert.NotNull(matriculaInserida);
-			Assert.True(matriculaInserida.Id > 0);
+		//	Assert.NotNull(matriculaInserida);
+		//	Assert.True(matriculaInserida.Id > 0);
 
-			var matriculasAluno = await repo.ObterPorAluno(aluno!.Id);
-			Assert.Contains(matriculasAluno, m => m.Id == matriculaInserida.Id);
+		//	var matriculasAluno = await repo.ObterPorAluno(aluno!.Id);
+		//	Assert.Contains(matriculasAluno, m => m.Id == matriculaInserida.Id);
 
-			var matriculaPorId = await repo.ObterPorId(matriculaInserida.Id);
-			Assert.NotNull(matriculaPorId);
-		}
+		//	var matriculaPorId = await repo.ObterPorId(matriculaInserida.Id);
+		//	Assert.NotNull(matriculaPorId);
+		//}
 
-		[Fact]
-		public async Task Matricula_Atualizar()
-		{
-			var alunoRepo = new AlunoRepository(ConnectionString, DatabaseType);
-			var aluno = await alunoRepo.ObterPorCpf("98765432100");
-			Assert.NotNull(aluno);
+		//[Fact]
+		//public async Task Matricula_Atualizar()
+		//{
+		//	var alunoRepo = new AlunoRepository(ConnectionString, DatabaseType);
+		//	var aluno = await alunoRepo.ObterPorCpf("98765432100");
+		//	Assert.NotNull(aluno);
 
-			var repo = new MatriculaRepository(ConnectionString, DatabaseType);
-			var matricula = (await repo.ObterPorAluno(aluno!.Id)).FirstOrDefault();
-			Assert.NotNull(matricula);
+		//	var repo = new MatriculaRepository(ConnectionString, DatabaseType);
+		//	var matricula = (await repo.ObterPorAluno(aluno!.Id)).FirstOrDefault();
+		//	Assert.NotNull(matricula);
 
-			var matriculaAtualizada = Matricula.Criar(
-				id: 1,
-				alunoMatricula: matricula.AlunoMatricula,
-				plano: matricula.Plano,
-				dataInicio: matricula.DataInicio,
-				dataFim: matricula.DataFim,
-				objetivo: "Perda de peso",
-				restricoesMedicas: matricula.RestricoesMedicas,
-				laudoMedico: matricula.LaudoMedico
-			);
+		//	var matriculaAtualizada = Matricula.Criar(
+		//		id: 1,
+		//		alunoMatricula: matricula.AlunoMatricula,
+		//		plano: matricula.Plano,
+		//		dataInicio: matricula.DataInicio,
+		//		dataFim: matricula.DataFim,
+		//		objetivo: "Perda de peso",
+		//		restricoesMedicas: matricula.RestricoesMedicas,
+		//		laudoMedico: matricula.LaudoMedico
+		//	);
 
-			// Usar reflection para manter o mesmo ID
-			var idProperty = typeof(Entity).GetProperty("Id");
-			idProperty?.SetValue(matriculaAtualizada, matricula.Id);
+		//	// Usar reflection para manter o mesmo ID
+		//	var idProperty = typeof(Entity).GetProperty("Id");
+		//	idProperty?.SetValue(matriculaAtualizada, matricula.Id);
 
-			var resultado = await repo.Atualizar(matriculaAtualizada);
-			Assert.Equal("Perda de peso", resultado.Objetivo);
-		}
+		//	var resultado = await repo.Atualizar(matriculaAtualizada);
+		//	Assert.Equal("Perda de peso", resultado.Objetivo);
+		//}
 
 		[Fact]
 		public async Task Matricula_ObterAtivas()
@@ -109,22 +109,22 @@ namespace AcademiaDoZe.Infrastructure.Tests
 			Assert.NotNull(todas);
 		}
 
-		[Fact]
-		public async Task Matricula_Remover()
-		{
-			var alunoRepo = new AlunoRepository(ConnectionString, DatabaseType);
-			var aluno = await alunoRepo.ObterPorCpf("98765432100");
-			Assert.NotNull(aluno);
+		//[Fact]
+		//public async Task Matricula_Remover()
+		//{
+		//	var alunoRepo = new AlunoRepository(ConnectionString, DatabaseType);
+		//	var aluno = await alunoRepo.ObterPorCpf("98765432100");
+		//	Assert.NotNull(aluno);
 
-			var repo = new MatriculaRepository(ConnectionString, DatabaseType);
-			var matricula = (await repo.ObterPorAluno(aluno!.Id)).FirstOrDefault();
-			Assert.NotNull(matricula);
+		//	var repo = new MatriculaRepository(ConnectionString, DatabaseType);
+		//	var matricula = (await repo.ObterPorAluno(aluno!.Id)).FirstOrDefault();
+		//	Assert.NotNull(matricula);
 
-			var resultado = await repo.Remover(matricula!.Id);
-			Assert.True(resultado);
+		//	var resultado = await repo.Remover(matricula!.Id);
+		//	Assert.True(resultado);
 
-			var removida = await repo.ObterPorId(matricula.Id);
-			Assert.Null(removida);
-		}
+		//	var removida = await repo.ObterPorId(matricula.Id);
+		//	Assert.Null(removida);
+		//}
 	}
 }

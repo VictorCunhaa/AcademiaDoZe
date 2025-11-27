@@ -6,7 +6,8 @@ using System.Text;
 using System.Threading.Tasks;
 
 namespace AcademiaDoZe.Application.Enums
-{
+{ 
+	[Flags]
 	public enum EAppMatriculaRestricoes
 	{
 		[Display(Name = "Nenhuma Restrição")]

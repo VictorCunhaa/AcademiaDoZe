@@ -22,12 +22,12 @@ namespace AcademiaDoZe.Application.Services
 		{
 			// Verifica se já existe uma matricula com o mesmo Id
 
-			var idExistente = await _repoFactory().ObterPorId(matriculaDto.Id);
-			if (idExistente != null)
+			//var idExistente = await _repoFactory().ObterPorId(matriculaDto.Id);
+			//if (idExistente != null)
 
-			{
-				throw new InvalidOperationException($"Matricula com ID {idExistente.Id}, já cadastrado com o Id {idExistente.Id}.");
-			}
+			//{
+			//	throw new InvalidOperationException($"Matricula com ID {idExistente.Id}, já cadastrado com o Id {idExistente.Id}.");
+			//}
 			// Cria a entidade de domínio a partir do DTO
 			var matricula = matriculaDto.ToEntity();
 			// Salva no repositório
@@ -80,10 +80,10 @@ namespace AcademiaDoZe.Application.Services
 
 		}
 
-		public async Task<IEnumerable<MatriculaDTO>> ObterPorAlunoIdAsync(int alunoId)
+		public async Task<AlunoDTO>ObterPorAlunoIdAsync(int alunoId)
 		{
-			var matriculas = await _repoFactory().ObterPorAluno(alunoId);
-			return matriculas.Select(m => m.ToDto());
+			var matricula = await _repoFactory().ObterPorAluno(alunoId);
+			return matricula != null ? matricula.AlunoMatricula.ToDto() : null!;
 		}
 
 		public async Task<IEnumerable<MatriculaDTO>> ObterAtivasAsync(int alunoId = 0)

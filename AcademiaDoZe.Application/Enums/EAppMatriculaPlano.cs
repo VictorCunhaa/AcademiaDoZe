@@ -19,6 +19,9 @@ namespace AcademiaDoZe.Application.Enums
 		Semestral = 2,
 
 		[Display(Name = "Anual")]
-		Anual = 3
+		Anual = 3,
+
+		[Display(Name = "None")]
+		None = 4
 	}
 }

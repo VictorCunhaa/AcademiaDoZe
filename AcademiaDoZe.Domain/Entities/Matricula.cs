@@ -18,9 +18,8 @@ public class Matricula : Entity
 	public string ObservacoesRestricoes { get; private set; }
 	public Arquivo LaudoMedico { get; private set; }
 	// construtor privado para evitar instância direta
-	private Matricula(int id, Aluno alunoMatricula, EMatriculaPlano plano, DateOnly dataInicio, DateOnly dataFim, string objetivo,
-		EMatriculaRestricoes restricoesMedicas, Arquivo laudoMedico, string observacoesRestricoes = "")
-	: base()
+	private Matricula(int id, Aluno alunoMatricula, EMatriculaPlano plano, DateOnly dataInicio, DateOnly dataFim, string objetivo, EMatriculaRestricoes restricoesMedicas, Arquivo laudoMedico, string observacoesRestricoes = "")
+	: base(id)
 	{
 		Id = id;
 		AlunoMatricula = alunoMatricula;
@@ -33,8 +32,7 @@ public class Matricula : Entity
 		ObservacoesRestricoes = observacoesRestricoes;
 	}
 	// método de fábrica, ponto de entrada para criar um objeto válido
-	public static Matricula Criar(int id, Aluno alunoMatricula, EMatriculaPlano plano, DateOnly dataInicio, DateOnly dataFim,
-		string objetivo, EMatriculaRestricoes restricoesMedicas, Arquivo laudoMedico, string
+	public static Matricula Criar(int id, Aluno alunoMatricula, EMatriculaPlano plano, DateOnly dataInicio, DateOnly dataFim, string objetivo, EMatriculaRestricoes restricoesMedicas, Arquivo laudoMedico, string
 	observacoesRestricoes = "")
 	{
 		// Validações e normalizações
@@ -50,7 +48,6 @@ public class Matricula : Entity
 		// Não permitir nova matrícula se ainda tiver matrícula ativa.
 		// dependeremos da persistência para verificar se o aluno já possui matrícula ativa.
 		// criação e retorno do objeto
-		return new Matricula(id, alunoMatricula, plano, dataInicio, dataFim, objetivo, restricoesMedicas, laudoMedico,
-			observacoesRestricoes);
+		return new Matricula(id, alunoMatricula, plano, dataInicio, dataFim, objetivo, restricoesMedicas, laudoMedico, observacoesRestricoes);
 	}
 }
